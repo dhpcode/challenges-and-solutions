@@ -40,11 +40,11 @@
 // console.log(sum(n));
 
 //TODO Func4. isSquare (k) mantiqiy funksiyasini hosil qiling. (k > 0). Agar k biror butun sonning kvadrati bo'lsa - true, aks holda false qiymat qaytarilsin. QY
-// isSquare(10) => false	
+// isSquare(10) => false
 // isSquare(25) => true
 
 
-let k = 500;
+// let k = 500;
 
 //? 1-usul
 // function isSquare(k) {
@@ -434,7 +434,7 @@ let k = 500;
 
 //TODO Func14. N sonining raqamlaridan teskari tartibda hosil bo’ladigan sonni qaytaruvchi inverseNumber(N) nomli funksiya hosil qiling. QY
 // inverseNumber(56814) => 41865
-let number = 54321;
+// let number = 54321;
 
 //? 1-usul
 // function inverseNumber(n) {
@@ -442,3 +442,351 @@ let number = 54321;
 // }
 
 // console.log(inverseNumber(number));
+
+
+//? 2-usul
+// function inverseNumber(N) {
+//   let reversed = 0;
+
+//   while (N > 0) {
+//     let digit = N % 10;           // oxirgi raqam
+//     reversed = reversed * 10 + digit;
+//     N = Math.floor(N / 10);       // oxirgi raqamni olib tashlash
+//   }
+
+//   return reversed;
+// }
+
+// //? 3-usul
+
+// function inverseNumber(num) {
+//   let reversed = 0;
+
+//   for (; num > 0; num = Math.floor(num / 10)) {
+//     let digit = num % 10;
+//     reversed = reversed * 10 + digit;
+//   }
+
+//   return reversed;
+// }
+
+
+// console.log(inverseNumber(789456))
+
+
+
+// TODO Func15. isPalindrom(N) mantiqiy funksiyasini hosil qiling. (N > 0). Agar N soni palindrom bo'lsa - true, aks holda false qiymat qaytarilsin. inverseNumber funksiyasidan foydalaning. Palindromik son - chapda ham, o’ngdan ham o’qilganda bir xil bo’ladigan son. Masalan, 123321, 78987. QY
+// isPalindrom(1678761) => true
+
+// function isPalindrom(num) {
+//   if (num < 0) return "Number is negative!!!"
+
+//   let copyNum = num;
+//   let reversed = 0;
+
+//   while (num > 0) {
+//     let digit = num % 10;
+//     reversed = reversed * 10 + digit;
+//     num = Math.floor(num / 10);
+//   }
+
+//   return reversed === copyNum;
+// }
+
+
+
+// console.log(isPalindrom(1678761));
+
+//TODO Func16. 1 dan N ga sonlar ko’paytmasini qaytaruvchi factorial(N) nomli funksiya hosil qiling. Agar N manfiy bo’lib qolsa, 1 qaytarilsin. QY
+
+
+//? 1-usul
+
+// function factorial(n) {
+//   if (n <= 0) return 1;
+
+//   let result = 1;
+
+//   for (let i = 1; i <= n; i++) {
+//     result *= i;
+//   }
+
+//   return result;
+
+// }
+
+// console.log(factorial());
+
+//? 2-usul
+
+// function factorial(n) {
+//   if (n <= 0) return 1;
+
+//   let result = 1;
+//   for (let i = n; i >= 1; i--) {
+//     result *= i;
+//   }
+
+//   return result;
+// }
+
+// console.log(factorial(5));
+
+
+//?  3-usul rekursiv funksiya bilan
+
+// function factorial(n) {
+//   if (n <= 0) return 1;
+
+//   return n * factorial(n - 1);
+// }
+
+// console.log(factorial(4))
+
+
+// TODO Func17. 1 dan N bo’lgan sonlar ichida 3 bo’linadigan sonlar yig’indisini hisoblovchi getSum3(N) nomli dastur yozing.
+// getSum3(15) => 45
+
+// function getSum3(n) {
+//   let sum = 0;
+
+//   for (let i = 1; i <= n; i++) {
+//     if (i % 3 === 0) {
+//       sum +=i;
+//     }
+//   }
+
+//   return sum;
+// }
+
+
+// console.log(getSum3(20));
+
+//? 2-usul, chiroyliroq variant
+
+// function getSum3(n) {
+//   let sum = 0;
+//   let count3 = 0;
+
+//   for (let i = 1; i <= n; i++) {
+//     if (i % 3 === 0) {
+//       sum += i;
+//       count3++;
+//     }
+//   }
+
+//   return [sum, count3];
+// }
+
+// let result = getSum3(15);
+
+// console.log(`Yi'gindi: ${result[0]} ga, 3 ga bo'linadigan sonlar: ${result[1]} ta`)
+
+
+//? 2-usul, chiroyliroq variant, yuqoridan ham zo'ri
+
+// function getSum3(n) {
+//   let sum = 0;
+//   let count3 = [];
+
+
+//   for (let i = 1; i <= n; i++) {
+//     if (i % 3 === 0) {
+//       sum += i;
+//       count3.push(i);
+//     }
+//   }
+
+//   return [sum, count3];
+// }
+
+// let result = getSum3(15);
+
+// console.log(`Yi'gindi: ${result[0]} ga, 3 ga bo'linadigan sonlar: ${result[1].join(',')}`)
+
+
+// TODO Func18. 1 dan N ga sonlar bo’lgan juft va toqlar sonlar yig’indisini qaytaruvchi sumOddEven(N) nomli funksiya hosil qiling. QYM
+// sumOddEven(10) => 30, 25
+
+// function sumOddEven(n) {
+//   let sumOdd = 0;
+//   let sumEven = 0;
+
+//   for (let i = 1; i <= n; i++) {
+//     if (i % 2 === 1) {
+//       sumOdd += i;
+//     } else {
+//       sumEven += i;
+//     }
+//   }
+
+//   console.log(`1 dan ${n} gacha bo'lgan toq sonlar yigindisi: ${sumOdd}ga, juft sonlar yig'indisi: ${sumEven} ga teng`)
+// }
+
+
+// sumOddEven(10);
+
+
+// TODO Func19. invertTime(H, M, S) funksiyasini hosil qiling. H - soat, M - minut, S - sekund. Funksiya orqali berilgan soat, minut va sekundni T sekundga almashtiruvchi programma tuzilsin.
+// invertTime(0, 6, 40) => 400
+
+// function invertTime(H, M, S) {
+//   let T = H * 3600 + M * 60 + S;
+//   return T;
+// }
+
+// console.log(invertTime(0, 6, 40));
+
+
+// TODO Func20. decTime(H, M, S) funksiyasini hosil qiling. H - soat, M - minut, S - sekund. Funksiya berilgan vaqtdan 1 sekund oldingi vaqtni ko’rsatsin.
+// decTime(0, 6, 40) => 00:06:39
+
+
+// const decTime = (H, M, S) => {
+//   // 1. Sekundni kamaytirish
+//   S--;
+
+//   // 2. Agar sekund -1 bo'lsa, minutga o‘tamiz
+//   if (S < 0) {
+//     S = 59;
+//     M--;
+//   }
+
+//   // 3. Agar minut -1 bo'lsa, soatga o‘tamiz
+//   if (M < 0) {
+//     M = 59;
+//     H--;
+//   }
+
+//   // 4. Agar soat -1 bo‘lsa, kun oxiriga qaytamiz
+//   if (H < 0) {
+//     H = 23;
+//   }
+
+//   return `${H}:${M}:${S}`;
+// }
+
+
+// console.log(decTime(0, 0, 0))
+
+
+// TODO Func21. Mantiqiy qiymat qaytaruvchi isLeapYear(Y) funksiyasini hosil qiling. Funksiya berilgan Y - yil kabisa yili bo'lsa true, aks holda false qiymat qaytarsin.
+
+// function isLeapYear(year) {
+//   if (year % 400 === 0) return true;
+//   if (year % 100 === 0) return false;
+//   if (year % 4 === 0) return true;
+//   return false;
+// }
+
+
+// console.log(isLeapYear(1900))
+
+
+// TODO Func22. isLeapYear(Y) funksiyasidan foydalangan xolda, butun qiymat qaytaruvchi monthDays(M, Y) funksiyasini hosil qiling. Funksiya berilgan Y - yilning M - oyi kunlar sonini qaytarsin.
+// monthDays(2, 2020) => 28
+// monthDays(3, 2021) => 31
+
+
+// function isLeapYear(year) {
+//   if (year % 400 === 0) return true;
+//   if (year % 100 === 0) return false;
+//   if (year % 4 === 0) return true;
+//   return false;
+// }
+
+// function monthDays(m, year) {
+//   let isLepyear = isLeapYear(year);
+//   let day = 0;
+//   switch (m) {
+//     case 1: day = 31; break;
+//     case 2: day = isLepyear ? 29 : 28; break;
+//     case 3: day = 31; break;
+//     case 4: day = 30; break;
+//     case 5: day = 31; break;
+//     case 6: day = 30; break;
+//     case 7: day = 31; break;
+//     case 8: day = 31; break;
+//     case 9: day = 30; break;
+//     case 10: day = 31; break;
+//     case 11: day = 30; break;
+//     case 12: day = 31; break;
+//     default:
+//       day = 0;
+//   }
+//   return day;
+// }
+
+// console.log(monthDays(2, 2028));
+
+
+// TODO Func23. monthDays funksiyasidan foydalangan xolda, prevDate (D, M, Y) funksiyasini hosil qiling. Funksiya berilgan sanadan oldingi sanani aniqlasin, D - kun, Y - yil, M - oyini qaytarsin. QY
+// prevDate (10, 3, 2022) => 09.03.2022
+
+
+
+// function isLeapYear(year) {
+//   if (year % 400 === 0) return true;
+//   if (year % 100 === 0) return false;
+//   if (year % 4 === 0) return true;
+//   return false;
+// }
+
+// function monthDays(m, year) {
+//   let isLepyear = isLeapYear(year);
+//   let day = 0;
+//   switch (m) {
+//     case 1: day = 31; break;
+//     case 2: day = isLepyear ? 29 : 28; break;
+//     case 3: day = 31; break;
+//     case 4: day = 30; break;
+//     case 5: day = 31; break;
+//     case 6: day = 30; break;
+//     case 7: day = 31; break;
+//     case 8: day = 31; break;
+//     case 9: day = 30; break;
+//     case 10: day = 31; break;
+//     case 11: day = 30; break;
+//     case 12: day = 31; break;
+//     default:
+//       day = 0;
+//   }
+//   return day;
+// }
+
+
+// function prevDate(d, m, year) {
+//   d--;
+//   if (d===0) {
+
+//   }
+// }
+
+
+// TODO Func24. monthDays funksiyasidan foydalangan xolda, nextDate(D, M, Y) funksiyasini hosil qiling. Funksiya berilgan sanadan keying sanani aniqlasin, D-kun, Y yil, M - oyini qaytarsin. QY
+// nextDate (10, 3, 2022) => 11.03.2022
+
+
+// TODO Func25. N sonining bo’luvchilari soni va bo’luvchilari yi’gindisini chiqaruvchi getDividersNumberAndSum(N) nomli funksiya yozing. QYM
+// getDividersNumberAndSum(12) => 6, 24
+
+
+// TODO Func25. N sonining bo’luvchilari soni va bo’luvchilari yi’gindisini chiqaruvchi getDividersNumberAndSum(N) nomli funksiya yozing. QYM
+// getDividersNumberAndSum(12) => 6, 24
+
+
+function getDividersNumberAndSum(num) {
+  let count = 0;
+  let sum = 0;
+
+  for (let i = 1; i <= num; i++) {
+    if (num % i === 0) {
+      count++;
+      sum += i;
+    }
+  }
+
+  return [count, sum].join(', ');
+}
+
+console.log(getDividersNumberAndSum(12));
