@@ -1,1103 +1,405 @@
-// TODO Array1. n natural soni berilgan. Dastlabki n ta toq sondan tashkil topgan massiv qaytaruvchi getInitialOdds(n) nomli funksiya tuzing.
-// Input: getInitialOdds(5)
-// Output: [1, 3, 5, 7, 9]
-
-//? 1-usul. bo'lmagur usul 
-// function getInitialOdds(n) {
-//   let arr = [];
-
-//   for (let i = 0; i <= Infinity; i++) {
-//     if (i % 2 === 1) {
-//       arr.push(i);
-//     }
-
-//     if (arr.length === 5) {
-//       break
-//     }
-//   }
-
-//   return arr;
-// }
-
-
-// console.log(getInitialOdds(5));
-
-//? 2 usul
-
-// function getInitialOdds(n) {
-//   let arr = [];
-
-//   for (let i = 0; i < n; i++) {
-//     arr.push(2 * i + 1)
-//   }
-
-//   return arr;
-// }
-
-
-// console.log(getInitialOdds(5))
-
-
-// TODO Array2. arr nomli massiv berilgan. Massiv elementlari orasidan juftlarini indekslari kamayish tartibidan hosil bo’lgan massivni qaytaruvchi getEvenReverse(arr) programma tuzilsin.
-// Input: [4, 5, 7, 8, 6, 9]
-// Output: [6, 8, 4]
-
-// let arr = [4, 5, 7, 8, 6, 9];
-
-//?
-// function getEvenReverse(arr) {
-//   let result = [];
-
-//   for (let i = arr.length - 1; i >= 0; i--) {
-//     if (arr[i] % 2 === 0) {
-//       result.push(arr[i]);
-//     }
-//   }
-
-//   return result;
-// }
-
-
-// console.log(getEvenReverse(arr))
-
-
-//? 2-usul 
-
-// function getEvenReverse(arr) {
-//   return arr
-//     .filter(num => num % 2 === 0)
-//     .reverse();
-// }
-
-
-// TODO Array3. n ta elementdan tashkil topgan massiv berilgan. Massiv elementlarini quyidagicha chiqaruvchi programma tuzilsin.
-// A[0], A[n-1], A[1], A[n-2], A[2], A[n-3],...
-Input: [4, 5, 7, 8, 6, 9]
-Output: 4, 9, 5, 6, 7, 8, 8, 7, 6, 5, 9, 4
-
-
-// function getSpecialArray(arr) {
-//   let temp = [];
-//   let n = arr.length;
-
-//   for (let i = 0; i < Math.ceil(n / 2); i++) {
-//     temp.push(arr[i]);
-//     if (i !== n - 1 - i) {
-//       temp.push(arr[n - 1 - i]);
-//     }
-//   }
-
-//   let result = temp.concat([...temp].reverse());
-
-//   return result;
-// }
-
-
-// console.log(getSpecialArray([4, 5, 7, 8, 6, 9]));
-
-
-// TODO Array4. N ta elementdan tashkil topgan arr nomli massiv va K, L butun sonlari berilgan. (0 <= K <= L < N). Massivning K va L indekslari orasidagi elementlari yig'indisini chiqaruvchi rangeSum(arr, K, L) programma tuzilsin.
-// Input: arr = [1, 6, 9, 5, 8, 10, 15];
-// Ouput: rangeSum(arr, 2, 5) => 32
-
-
-//? 1-usul
-
-// let arr = [1, 6, 9, 5, 8, 10, 15];
-
-// function rangeSum(arr, k, l) {
-//   let slicedArr = arr.slice(k, l + 1);
-//   let sum = 0;
-
-//   for (let i = 0; i < slicedArr.length; i++) {
-//     sum += slicedArr[i];
-//   }
-
-//   return sum;
-// }
-
-// console.log(rangeSum(arr, 2, 5))
-
-
-//? 2-usul 
-
-// function rangeSum(arr, k,l) {
-
-//   let sum = 0;
-
-//   for (i = k; i<=l; i++) {
-//     sum +=arr[i];
-//   }
-
-//   return sum;
-// }
-
-// console.log(rangeSum(arr, 2, 5));
-
-//? 3-usul
-
-// function rangeSum(arr, K, L) {
-//   return arr.slice(K, L + 1).reduce((sum, val) => sum + val, 0);
-// }
-
-// console.log(rangeSum(arr, 2, 5));
-
-
-// TODO Array5. n ta elementdan tashkil topgan massiv berilgan. Massivda qatnashgan sonlardan faqat bittadan chiqaruvchi getSingleArr(arr) tuzilsin.
-// Input: let arr =  [7, 4, 2, 3, 1, 4, 5, 2, 4, 5, 7]
-// Output: [7, 4, 2, 3, 1, 5]
-
-
-// let arr = [7, 4, 2, 3, 1, 4, 5, 2, 4, 5, 7];
-
-//? 1-usul
-
-// function getSingleArr(arr) {
-//   let uniques = [];
-
-//   for (let num of arr) {
-//     if (!uniques.includes(num)) {
-//       uniques.push(num);
-//     }
-//   }
-
-//   return uniques;
-// }
-
-// console.log(getSingleArr(arr))
-
-
-//? 2-usul
-
-// function getSingleArr(arr) {
-//   return [...new Set(arr)];
-// }
-
-// console.log(getSingleArr(arr));
-
-
-// TODO Array6. n ta elementdan iborat massiv berilgan. Massivning eng kichik va eng katta elementlari topilsin va o'rni almashtirilsin.
-Input: [7, 4, 9, 2, 3, 1, 5]
-Output: [7, 4, 1, 2, 3, 9, 5]
-Max: 9
-Min: 1
-
-
-
-// let arr = [7, 4, 9, 2, 3, 1, 5];
-
-
-//? 1-usul
-
-// function swapMinMax(arr) {
-//   let min = Math.min(...arr);
-//   let max = Math.max(...arr);
-
-//   let minIndex = arr.indexOf(min);
-//   let maxIndex = arr.indexOf(max);
-
-//   let temp = arr[minIndex];
-//   arr[minIndex] = arr[maxIndex];
-//   arr[maxIndex] = temp;
-
-
-//   return arr;
-// }
-
-// console.log(swapMinMax(arr));
-
-//? 2-usul
-
-// function swapMinMax(arr) {
-//   let min = arr[0];
-//   let max = arr[0];
-//   let minIndex = 0;
-//   let maxIndex = 0;
-
-//   for (let i = 1; i < arr.length; i++) {
-//     if (arr[i] < min) {
-//       min = arr[i];
-//       minIndex = i;
-//     }
-
-//     if (arr[i] > max) {
-//       max = arr[i];
-//       maxIndex = i;
-//     }
-//   }
-
-//   let temp = arr[minIndex];
-//   arr[minIndex] = arr[maxIndex];
-//   arr[maxIndex] = temp;
-
-//   return arr;
-// }
-
-// console.log(swapMinMax(arr));
-
-
-// TODO Array7. n ta elementdan tashkil topgan berilgan. Massiv elementlarini 1 ta o'rin ongga siklik siljituvchi programma tuzilsin. a[0] element qiymati a[1] ga o'tadi, a[1] esa a[2] ga, ..., a[n – 1] qiymati a[0] ga o'tadi.
-Input: [1, 5, 8, 9, 10]
-Output: [10, 1, 5, 8, 9]
-
-
-// function shiftArr(arr) {
-//   let n = arr.length;
-//   let last = arr[n - 1];
-
-//   for (let i = n - 1; i > 0; i--) {
-//     arr[i] = arr[i - 1]
-//   }
-
-//   arr[0] = last;
-
-//   return arr;
-// }
-
-// console.log(shiftArr([1, 5, 8, 9, 10]))
-
-
-//! UYGA VAZIFA
-//! UYGA VAZIFA
-//! UYGA VAZIFA
-
-
-// TODO Array1. n natural soni berilgan. 2 sonining dastlabki n ta darajasidan tashkil topgan massivni qaytaruvchi getLevel2(n) nomli funksiya tuzing.
-Input: 5
-Output: [2, 4, 16, 32, 62]
-
-// function getLevel2(n) {
-//   let arr = [];
-
-//   for (let i = 1; i <= n; i++) {
-//     arr.push(2 ** i);
-//   }
-
-//   return arr;
-// }
-
-// console.log(getLevel2(5));
-
-
-// TODO Array2. n natural soni va A, B butun sonlari berilgan (n > 2). a[0] = A; a[1] = B; boshqa elementlari o'zidan oldingi barcha elementlari yig'indisiga teng bo'lgan massivni hosil qiling va elementlarini chiqaring.
-Input: n = 5, A = 2, B = 3
-Output: [2, 3, 5, 10, 20]
-
-
-// function getSumOfPrevElsArr(n, A, B) {
-//   let arr = [];
-//   arr[0] = A;
-//   arr[1] = B;
-
-//   let sum = A + B;
-
-
-//   for (let i = 2; i < n; i++) {
-//     arr[i] = sum; //5 //10 //20
-//     sum += arr[i] // sum = 10 // sum = 20 //sum = 40
-//   }
-
-//   return arr;
-// }
-
-// console.log(getSumOfPrevElsArr(5, 2, 3));
-
-
-
-// TODO Array3. n ta elementdan tashkil topgan massiv berilgan. Uning elementlarini teskari tartibda chiqaruvchi programma tuzilsin.
-
-//? 1-usul
-// function reverseArray(arr) {
-//   return arr.reverse();
-// }
-
-// console.log(reverseArray([5, 6, 3, 9, 32, 88]));
-
-//? 2-usul
-
-// let arr = [5, 6, 3, 9, 32, 88];
-// function reverseArray(arr) {
-//   let reversed = [];
-
-//   for(let i = arr.length-1; i>=0; i--) {
-//     reversed.push(arr[i]);
-//   }
-
-//   return reversed;
-// }
-
-// console.log(reverseArray(arr));
-
-
-//TODO Array4. n ta elementdan tashkil topgan massiv berilgan. Massiv elementlari orasidan toqlarini indekslari o'sish tartibida chiqaruvchi va ularning sonini chiqaruvchi programma tuzilsin.
-// Massiv elementlar: 4 5 7 8 6 9
-// Natija: 5 7 9 toqlar soni = 3
-
-// let array = [3, 4, 5, 6, 8, 7, 9, 11];
-// function getArrayOfOdds(arr) {
-//   let odds = [];
-//   for(num of arr) {
-//     if(num%2===1) {
-//       odds.push(num);
-//     }
-//   }
-
-// console.log(`Toq sonlar: ${odds}`)
-// console.log(`Toq sonlar soni: ${odds.length}`)
-// }
-
-// getArrayOfOdds(array);
-
-// TODO Array5. n ta elementdan tashkil topgan massiv berilgan. Dastlab massiv elementlari orasidan juftlarini indekslari o'sish tartibida chiqaruvchi, keyin massiv elementlari orasidan toqlarini indekslari kamayish tartibida chiqaruvchi programma tuzilsin.
-// Massiv elementlar: 4 5 7 8 6 9
-// Natija: 4 8 6 9 7 5
-
-// function getArrOfEvensThenOdds(array) {
-//   let arr = [];
-
-//   for (let i = 0; i < array.length; i++) {
-//     if (array[i] % 2 === 0) {
-//       arr.push(array[i])
-//     }
-//   }
-
-
-//   for (let i = array.length - 1; i >= 0; i--) {
-//     if (array[i] % 2 === 1) {
-//       arr.push(array[i])
-//     }
-//   }
-
-//   return arr;
-// }
-
-// console.log(getArrOfEvensThenOdds([4, 5, 7, 8, 6, 9]));
-
-
-// TODO Array6. n ta elementdan tashkil topgan massiv berilgan (n juft son). Massiv elementlari orasidan quyidagilarini chiqaruvchi programma tuzilsin. A[0], A[2], A[4], ... Shart operatori ishlatilmasin.
-
-// let array = [3, 5, 8, 33, 2, 53, 23, 90, 25, 35];
-
-// function getElementsOfArr(arr) {
-//   for (let i = 0; i< arr.length; i+=2) {
-//     console.log(arr[i])
-//   }
-// }
-
-// getElementsOfArr(array);
-
-// TODO Array7. n ta elementdan tashkil topgan massiv berilgan (n juft son). Massiv elementlari orasidan quyidagilarini chiqaruvchi programma tuzilsin. A[n-1], A[n-3], ... A[1]. Shart operatori ishlatilmasin.
-
-// let array = [3, 5, 8, 33, 2, 53, 23, 90, 25, 35];
-
-// function getOddIndexElsOfArr(arr) {
-//   for(let i = arr.length -1; i>=1; i-=2) {
-//     console.log(arr[i]);
-//   }
-// }
-
-// getOddIndexElsOfArr(array);
-
-
-// TODO Array8. n ta elementdan tashkil topgan massiv berilgan. Dastlab massiv elementlari orasidan juft indekslilarini keyin toq indekslilarini chiqaruvchi programma tuzilsin.
-// A[0], A[2], A[4], ... A[1], A[3], A[5],.... Shart operatori ishlatilmasin.
-
-// let array = [3, 5, 8, 33, 2, 53, 23, 90, 25, 35];
-
-// function printEvenAndOddIndexEls(arr) {
-//   for (let i = 0; i < arr.length; i += 2) {
-//     console.log(arr[i]);
-//   }
-
-//   for(let i = 1; i<arr.length; i+=2) {
-//     console.log(arr[i])
-//   }
-// }
-
-
-// printEvenAndOddIndexEls(array);
-
-
-// TODO Array9. n ta elementdan tashkil topgan massiv berilgan (n juft son). Dastlab massiv elementlari orasidan toq indekslilarini o'shish tartibida keyin juft indekslilarini kamayish tartibida chiqaruvchi programma tuzilsin. A[1], A[3], A[5],.. A[6], A[4], A[2], A[0]. Shart operatori ishlatilmasin.
-
-
-
-// let array = [3, 5, 8, 33, 2, 53, 23, 90, 25, 35];
-
-
-// function printOddIndexAndEvenReverseIndex(arr) {
-//   for (let i = 1; i < arr.length; i += 2) {
-//     console.log(arr[i]);
-//   }
-
-//   for (let i = arr.length - 2; i >= 0; i -= 2) {
-//     console.log(arr[i]);
-//   }
-// }
-
-// printOddIndexAndEvenReverseIndex(array);
-
-//! TODO Array10. n ta elementdan tashkil topgan massiv berilgan. Massiv elementlarini quyidagicha chiqaruvchi programma tuzilsin. A[0], A[1], A[n-1], A[n-2], A[2], A[3], A[n-3], A[n-4], ...
-
-
-
-// TODO Array11. N ta elementdan tashkil topgan arr nomli massiv va K, L butun sonlari berilgan. (0 <= K <= L < N). Massivning K va L indekslari orasidagi elementlaridan tashqari elementlari yig'indisini qaytaruvchi rangeOutSum(arr) nomli funksiya tuzilsin.
-
-
-// let k = 2;
-// let l = 4;
-// let array = [5, 55, 3, 24, 8, 34, 23, 89, 23]
-
-//? 1-usul
-
-// function rangeOutSum(arr, k, l) {
-//   let sumArrEls = 0;
-//   for (let num of arr) {
-//     sumArrEls += num;
-//   }
-
-//   //sliced
-//   let sliced = arr.slice(k, l + 1);
-//   let sumOfSliced = 0;
-//   for (let num1 of sliced) {
-//     sumOfSliced += num1;
-//   }
-//   return sumArrEls - sumOfSliced;
-// }
-
-// console.log(rangeOutSum(array, k, l))
-
-
-
-//?2-usul
-
-// function rangeOutSum(arr, k, l) {
-//   let sum = 0;
-
-//   for (let i = 0; i < arr.length; i++) {
-//     if (i < k || i > l) {
-//       sum += arr[i];
-//     }
-//   }
-
-//   return sum;
-// }
-
-
-// console.log(rangeOutSum(array, k, l));
-
-
-
-// TODO Array12. Massivga kiritilgan qiymatlardan truthy va falsy elementlaridan iborat alohida 2 ta massiv hosil qiling.
-// Input: [10, false, “”, “Abdulaziz”, null]
-// Output:
-// Truthy: [10, “Abdulaziz”]
-// Falsy: [false, “”, null]
-
-//? 1-usul
-// let mixedArray = [10, false, '', 'Abdulaziz', null];
-
-// function splitArray(arr) {
-//   let truthies = [];
-//   let falsies = [];
-
-//   for (let element of arr) {
-//     if (Boolean(element) === true) {
-//       truthies.push(element)
+// TODO 1.  Bahosi 5, 4, 3 bo’lgan o’quvchilarni ismlaridan iborat massiv qaytaruvchi getNamesByGrade(students, grade) funksiya tuzing. (map, filter)
+
+
+// 5 baho - (85 - 100)
+// 4 baho - (70 - 85)
+// 3 baho – (60 - 70)
+
+// Input: getNamesByGrade(students, 5)
+// Output: ['Quincy', 'Alexis', 'Katie']
+
+// const students = [
+//   { name: "Quincy", percent: 96 },
+//   { name: "Jason", percent: 84 },
+//   { name: "Alexis", percent: 100 },
+//   { name: "Sam", percent: 65 },
+//   { name: "Katie", percent: 90 },
+//   { name: "Anna", percent: 75 },
+//   { name: "John", percent: 86 },
+//   { name: "Samuel", percent: 69 },
+//   { name: "Liza", percent: 86 },
+// ];
+
+
+// function getNamesByGrade(students, grade) {
+//   return students.map(student => {
+//     if (student.percent > 85) {
+//       return { ...student, grade: 5 };
+//     } else if (student.percent > 70 && student.percent <= 85) {
+//       return { ...student, grade: 4 }
 //     } else {
-//       falsies.push(element)
+//       return { ...student, grade: 3 }
 //     }
-//   }
-//   return [falsies, truthies];
+//   })
+//     .filter(student => student.grade === grade)
+//     .map(student => student.name);
+// }
+// console.log(getNamesByGrade(students, 4))
+
+
+// TODO 2.  Massivdagi bir xil so’zlar sonini hosil qiluvchi obyekt yarating. (reduce)
+
+// Input: const animals = ['dog', 'chicken', 'cat', 'dog', 'chicken', 'chicken', 'rabbit'];
+
+// Output: {
+//     dog: 2,
+//     chicken: 3,
+//     cat: 1,
+//     rabbit: 1
+//  }
+
+
+// TODO 3.  Massiv elementlari kvadratlaridan hosil bo’lgan massiv hosil qiling. (map)
+
+
+// Input: [1, 2, 3, 4, 5]
+// Output: [1, 4, 9, 16, 25]
+
+
+// let array2 = [1, 2, 3, 4, 5];
+
+// function squaredArr(arr) {
+//   // return arr.map(num => num * num);
+
+//   return arr.map(num => Math.pow(num, 2));
 // }
 
-// let result = splitArray(mixedArray);
-
-// let falsyValues = result[0];
-// let truthyValues = result[1];
-
-// console.log(falsyValues)
-// console.log(truthyValues)
+// console.log(squaredArr(array2))
 
 
-//? 2-usul
-// let mixedArray = [10, false, '', 'Abdulaziz', null];
+// TODO 4.  Massivdagi musbat sonlar yig’indisini hisoblang. (filter va reduce)
 
-// function splitTruthyFalsy(arr) {
-//   let truthies = [];
-//   let falsies = [];
 
-//   for (let i = 0; i < arr.length; i++) {
-//     if (arr[i]) {
-//       truthies.push(arr[i]);
-//     } else {
-//       falsies.push(arr[i]);
-//     }
-//   }
-//   return { truthies, falsies };
+// Input: [ 1, -4, 12, 0, -3, 29, -150]
+// Output: 42
+
+
+// TODO 5.  Satrdagi so’zlarning bosh harflarini oling. (split, map, join)
+
+
+// Input: 'George Raymond Richard Martin'
+// Output: 'GRRM'
+
+
+// let text = 'George Raymond Richard Martin';
+
+// function getCapitals(str) {
+//   return str.split(' ')
+//     .map(word => word.charAt())
+//     .join('');
 // }
 
-// let result = splitTruthyFalsy(mixedArray);
-
-// console.log(`Truthy values:`, result.truthies)
-// console.log(`Falsy values:`, result.falsies)
+// console.log(getCapitals(text))
 
 
-//? 3-usul
+// TODO 6.  Massivdagi eng yosh va eng qarilarni topib, ularni yoshlarini farqini toping. (sort).
 
-// function separateTruthyFalsy(arr) {
-//   let truthy = arr.filter(item => item);
-//   let falsy = arr.filter(item => !item);
-//   return { truthy, falsy };
+
+// Input: [
+// {name: 'John', age: 13},
+// {name: 'Mark', age: 56},
+// {name: 'Rachel', age: 45},
+// {name: 'Nate', age: 67},
+// {name: 'Jeniffer', age: 65}
+// ];
+// Output: 54
+
+// let persons = [
+//   { name: 'John', age: 13 },
+//   { name: 'Mark', age: 56 },
+//   { name: 'Rachel', age: 45 },
+//   { name: 'Nate', age: 67 },
+//   { name: 'Jeniffer', age: 65 }
+// ];
+
+
+// function getSubtractionFromOldestYoungest(arr) {
+//   return persons.sort((a, b) => b.age - a.age)[0].age - persons.sort((a, b) => a.age - b.age)[0].age;
 // }
 
-// let result = splitTruthyFalsy(mixedArray);
-
-// console.log(`Truthy values:`, result.truthies)
-// console.log(`Falsy values:`, result.falsies)
+// console.log(getSubtractionFromOldestYoungest(persons))
 
 
-//TODO Array13. n ta elementdan tashkil topgan arr nomli massiv berilgan. Massiv juft indeksli elementlari orasidan kichigini aniqlovchi getOddMin(arr) nomli funksiya tuzilsin.
+// TODO 7.  N ta elementdan iborat massiv berilgan. Massiv elementlari orasidan juftlarini va toqlarini o'z ichiga oladigan massivlar hosil qilinsin. (filter)
 
-// const arr = [3, 5, 6, 9, -9, 6, 8, 7];
+// let array7 = [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13];
 
-// function getOddMin(arr) {
-//   let oddsArr = [];
-
-//   for (let i = 0; i < arr.length; i += 2) {
-//     oddsArr.push(arr[i]);
-//   }
-
-//   // return Math.min(...oddsArr);
-//   return oddsArr.sort((a,b)=>a-b)[0];
+// const splitEvenOdd = function (arr) {
+//   let evens = arr.filter(num => num % 2 === 0);
+//   let odds = arr.filter(num => num % 2 === 1);
+//   return [evens, odds];
 // }
 
-// console.log(getOddMin(arr));
+// let evensArr = splitEvenOdd(array7)[0];
+// let oddsArr = splitEvenOdd(array7)[1];
+
+// console.log("Evens: ", evensArr);
+// console.log("Odds: ", oddsArr);
 
 
-// TODO Array14. n ta elementdan tashkil topgan arr nomli massiv berilgan. Massiv toq indeksli elementlari orasidan kattasini aniqlovchi getEvenMax(arr) tuzilsin.
+// TODO 8.  N ta elementdan iborat massiv berilgan. Massiv elementlari orasidan bir xil qiymatga ega bo’lganlarini o’chiruvchi dastur tuzilsin. Faqat birinchi uchragani qoldirilsin. (reduce)
 
 
-// let array14 = [6, 8, 9, 14, 12, 17, 29, 45, 23, 33, 3, 47];
+// TODO 9. Products massivini id, name, price, rating va discount bo'yicha sortlash; (sort)
 
-// function getEvenMax(arr) {
-//   let evensArr = [];
+// const products = [
+//   { id: 3, name: "Tablet", price: 300, rating: 4.7, discount: 15 },
+//   { id: 4, name: "Monitor", price: 200, rating: 4.0, discount: 20 },
+//   { id: 1, name: "Laptop", price: 1000, rating: 4.5, discount: 10 },
+//   { id: 5, name: "Keyboard", price: 50, rating: 3.8, discount: 0 },
+//   { id: 2, name: "Phone", price: 500, rating: 4.2, discount: 5 }
+// ];
 
-//   for (let i = 1; i < arr.length; i += 2) {
-//     evensArr.push(arr[i]);
-//   }
 
-//   // return Math.max(...evensArr);
-//   // return evensArr.sort((a, b) => a - b)[evensArr.length - 1];
-//   return evensArr.sort((a, b)=> b-a)[0];
+// function sortByField(arr, field) {
+//   return [...arr].sort((a, b) => a[field] - b[field]);
 // }
 
-// console.log(getEvenMax(array14));
+// console.log(sortByField(products, "name"));
 
 
-// TODO Array15. n ta elementdan tashkil topgan massiv berilgan. Massiv elementlari orasidan oxirgi lokal maksimum elementi indeksini chiqaruvchi programma tuzilsin. Lokal maksimum - o'ng va chap qo'shinisidan katta bo'lgan element.
+// TODO 10. Rating bo'yicha eng kuchli product topilsin. (sort)
 
+// const products = [
+//   { id: 3, name: "Tablet", price: 300, rating: 4.7, discount: 15 },
+//   { id: 4, name: "Monitor", price: 200, rating: 4.0, discount: 20 },
+//   { id: 1, name: "Laptop", price: 1000, rating: 4.5, discount: 10 },
+//   { id: 5, name: "Keyboard", price: 50, rating: 3.8, discount: 0 },
+//   { id: 2, name: "Phone", price: 500, rating: 4.2, discount: 5 }
+// ];
 
-// let array15 = [34, 22, 23, 88, 87, 12, 34, 23, 24, 25, 35, 36];
-
-
-// function lastLocalIndex(arr) {
-//   let index = -1;
-
-//   for (let i = 1; i < arr.length - 1; i++) {
-//     if (arr[i] > arr[i - 1] && arr[i] > arr[i + 1]) {
-//       index = i;
-//     }
-//   }
-
-//   return index;
+// function findBestByRating(arr, rating) {
+//   return [...arr].sort((a, b) => b[rating] - a[rating])[0].name;
 // }
 
-// console.log(lastLocalIndex(array15));
-
-
-//! birinchi lokal maksimumni topishda birinchisi topilishi bilan qaytarib yuboramiz
-
-// function firstLocalIndex(arr) {
-//   let index = -1;
-
-//   for (let i = 1; i < arr.length - 1; i++) {
-//     if (arr[i] > arr[i - 1] && arr[i] > arr[i + 1]) {
-//       return i;
-//     }
-//   }
-
-//   return index;
-// }
-
-// console.log(firstLocalIndex(array15));
-
-
-// TODO Array16. n ta elementdan tashkil topgan massiv va R butun soni berilgan. Massiv elementlari orasidan R soniga eng yaqin sonni topuvchi programma tuzilsin.
-
-// let array16 = [34, 22, 23, 88, 87, 12, 34, 23, 24, 25, 35, 36];
-// let r = 29;
-
-// function nearestRNumber(arr, r) {
-//   let closest = arr[0];
-//   let minDiff = Math.abs(arr[0] - r);
-
-//   for (let i = 0; i < arr.length; i++) {
-//     let diff = Math.abs(arr[i] - r);
-
-//     if (diff < minDiff) {
-//       minDiff = diff;
-//       closest = arr[i];
-//     }
-//   }
-
-//   return closest;
-// }
-
-
-// console.log(nearestRNumber(array16, r));
-
-// TODO Array17. n ta elementdan tashkil topgan massiv berilgan. Massiv elementlari orasidan yig'indisi eng katta bo'ladigan 2 ta qo'shni elementni chiqaruvchi programma tuzilsin.
-
-// let array17 = [34, 22, 23, 88, 87, 12, 34, 23, 24, 25, 35, 36];
-
-
-// function maxSumOfNearEls(arr) {
-//   let maxSum = arr[0] + arr[1];
-//   let first = arr[0];
-//   let second = arr[1]
-
-//   for (let i = 0; i < arr.length; i++) {
-//     let sumOfTwoEls = arr[i] + arr[i + 1];
-//     if (sumOfTwoEls > maxSum) {
-//       maxSum = sumOfTwoEls;
-//       first = arr[i];
-//       second = arr[i + 1];
-//     }
-//   }
-
-//   return [`Yigindi: ${maxSum}`, `Elemant1: ${first}`, `Element2: ${second}`];
-// }
-
-
-// console.log(maxSumOfNearEls(array17));
-
-
-// TODO Array18. n ta elementdan tashkil topgan massiv berilgan. Massiv elementlari orasida aniq 2 ta bir xil qiymatli element bor. Shu bir xil qiymatli elementlar indeksini chiqaruvchi programma tuzilsin.
-
-// let array17 = [34, 22, 23, 88, 87, 12, 39, 29, 24, 25, 35, 23, 88];
-
-// function findIndexOfTwoEquals(arr) {
-//   for (let i = 0; i < arr.length; i++) {
-//     let first = arr.indexOf(arr[i]);
-//     let last = arr.lastIndexOf(arr[i]);
-
-//     if (first !== last) { return [first, last] };
-//   }
-// }
-
-// console.log(findIndexOfTwoEquals(array17));
-
-
-
-// //*********************** 
-
-// let arrayMix = [34, 22, 23, 88, 87, 12, 39, 29, 24, 25, 35, 23, 88];
-// if (arrayMix.indexOf(23) !== arrayMix.lastIndexOf(23)) {
-//   console.log(`33 takrorlangan`)
-// }
-
-
-//? 2-usul 
-// function findDuplicateIndexes(arr) {
-//   for (let i = 0; i < arr.length - 1; i++) {
-//     for (let j = i + 1; j < arr.length; j++) {
-//       if (arr[i] === arr[j]) {
-//         return [i, j];
-//       }
-//     }
-//   }
-// }
-
-
-// TODO Array19. n ta elementdan tashkil topgan massiv berilgan. Massivda eng ko'p qatnashgan bir xil qiymatli elementni va uning sonini chiqaruvchi programma tuzilsin.
-
-// let array19 = [34, 22, 23, 88, 23, 87, 23];
-
-// function findMostRepeatedEl(arr) {
-//   let maxCount = 0;
-//   let maxElement = arr[0];
-
-//   for (let i = 0; i < arr.length; i++) {
-//     let count = 0;
-
-//     for (let j = 0; j < arr.length; j++) {
-//       if (arr[i] === arr[j]) {
-//         count++;
-//       }
-//     }
-
-//     if(count > maxCount) {
-//       maxCount = count;
-//       maxElement = arr[i];
-//     }
-//   }
-
-//   return [maxElement, maxCount]
-// }
-
-
-// console.log(findMostRepeatedEl(array19))
-
-
-// //******************************************************
-
-// for (let i = 1; i <= 5; i++) {
-//   let stars = '';
-
-//   for (let j = 1; j <= i; j++) {
-//     stars += "*"
-//   }
-
-//   console.log(stars);
-// }
-
-// //**********************************************************
-
-// let matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
-
-// for (let i = 0; i < matrix.length; i++) {
-//   for (let j = 0; j < matrix[i].length; j++) {
-//     console.log(matrix[i][j])
-//   }
-// }
-
-// for (let i = 1; i <= 9; i++) {
-//   console.log(i);
-// }
-
-
-// //************************************************************
-
-// for (let i = 1; i <= 10; i++) {
-//   for (let j = 1; j <= 10; j++) {
-//     console.log(`${i} x ${j} = ${i * j}`);
-//   }
-// }
-
-
-// TODO Array20. n ta elementdan iborat butun sonlardan tashkil topgan a massiv berilgan. a massivning juft elementlaridan tashkil topgan b massivini hosil qiling. b massiv elementlari soni va elementlari chiqarilsin.
-
-
-// let a = [34, 22, 23, 88, 87, 12, 39, 29, 24, 25, 35, 23, 88];
-
-// function createArrFromEvens(arr) {
-//   let b = [];
-
-//   for (let i = 0; i < arr.length; i++) {
-//     if(arr[i]%2===0) {
-//       b.push(arr[i]);
-//     }
-//   }
-
-//   console.log(b);
-//   console.log(`Elementlar soni: ${b.length}`);
-// }
-
-// createArrFromEvens(a);
-
-
-// TODO Array21. n ta butun sonlardan iborat a massiv va k butun soni berilgan. Massivning har bir elementini k ga orttiruvchi programma tuzilsin.
-
-// let array21 = [34, 22, 23, 88, 23, 87, 23];
-// let k = 2;
-
-//? 1-usul
-// function addK(arr, k) {
-//   return arr.map(el => (el + k));
-// }
-// console.log(addK(array21, k));
-
+// console.log(findBestByRating(products, "rating"))
 
 
 // //? 2-usul
+// const bestProductByRating = products.reduce((max, item) =>
+//   item.rating > max.rating ? item : max
+// );
 
-// function addK(arr, k) {
-//   for (let i = 0; i < arr.length; i++) {
-//     arr[i] = arr[i] + k;
-//   }
+// console.log(bestProductByRating);
 
-//   return arr;
+
+// TODO 11. Narxi eng past bo'lgan product topilsin. (sort)
+
+// const products = [
+//   { id: 3, name: "Tablet", price: 300, rating: 4.7, discount: 15 },
+//   { id: 4, name: "Monitor", price: 200, rating: 4.0, discount: 20 },
+//   { id: 1, name: "Laptop", price: 1000, rating: 4.5, discount: 10 },
+//   { id: 5, name: "Keyboard", price: 50, rating: 3.8, discount: 0 },
+//   { id: 2, name: "Phone", price: 500, rating: 4.2, discount: 5 }
+// ];
+
+// function findBestByRating(arr, rating) {
+//   return [...arr].sort((a, b) => a[rating] - b[rating])[0];
 // }
 
-// console.log(addK(array21, k));
+// console.log(findBestByRating(products, "rating"))
+
+// TODO 12. Barcha products narxlari yig'indisi topilsin. (reduce)
 
 
-// //? 3-usul
+// TODO 13. Faqatgina products nomlaridangina iborat bo'lgan massiv qaytaring. (map)
 
-// function addK(arr, k) {
-//   let b = []
+// const products = [
+//   { id: 3, name: "Tablet", price: 300, rating: 4.7, discount: 15 },
+//   { id: 4, name: "Monitor", price: 200, rating: 4.0, discount: 20 },
+//   { id: 1, name: "Laptop", price: 1000, rating: 4.5, discount: 10 },
+//   { id: 5, name: "Keyboard", price: 50, rating: 3.8, discount: 0 },
+//   { id: 2, name: "Phone", price: 500, rating: 4.2, discount: 5 }
+// ];
 
-//   for (let i = 0; i < arr.length; i++) {
-//     b.push(arr[i] + k);
-//   }
-
-//   return b;
+// function getProductNames(arr) {
+//   return arr.map(item => item.name);
 // }
 
-// console.log(addK(array21, k));
+// console.log(getProductNames(products))
 
 
-//? 4-usul
+//TODO Id si 5 bo'lgan elementni nomini qaytaruvchi dastur yozing. (find)
 
-// function addK(arr, k) {
-//   return arr.reduce((acc, curr) => {
-//     acc.push(curr + k);
-//     return acc;
-//   }, [])
+// const products = [
+//   { id: 3, name: "Tablet", price: 300, rating: 4.7, discount: 15 },
+//   { id: 4, name: "Monitor", price: 200, rating: 4.0, discount: 20 },
+//   { id: 1, name: "Laptop", price: 1000, rating: 4.5, discount: 10 },
+//   { id: 5, name: "Keyboard", price: 50, rating: 3.8, discount: 0 },
+//   { id: 2, name: "Phone", price: 500, rating: 4.2, discount: 5 }
+// ];
+
+
+// function findId5(arr, id) {
+//   const product = arr.find(item => item.id === id);
+//   return product ? product.name : "Product topilmadi!"
 // }
 
-// console.log(addK(array21, k));
+// console.log(findId5(products, 1));
 
 
-// TODO Array22. n ta elementdan iborat massiv berilgan (n juft son). Massivning birinchi yarmi va ikkinchi yarmi qiymatlari almashtirilsin.
+// TODO 15. Id si 4 bo'lgan productni o'chiruvchi dastur yozing. (filter)
 
-// let array22 = [34, 22, 23, 88, 23, 87, 23, 45, 89, 99, 33, 44];
+// let products = [
+//   { id: 3, name: "Smarthpone", price: 12000, rating: 4.5, discount: 20, },
+//   { id: 2, name: "Acer", price: 10000, rating: 4.3, discount: 10, },
+//   { id: 1, name: "Mac book", price: 17000, rating: 4.7, discount: 40, },
+//   { id: 4, name: "HP", price: 21000, rating: 4.1, discount: 30, },
+//   { id: 5, name: "Dell", price: 35000, rating: 4.9, discount: 30, }
+// ];
 
-// function splitHalfAndChange(arr) {
-//   let firstHalf = [];
-//   let secondHalf = [];
-
-//   for (let i = 0; i < arr.length / 2; i++) {
-//     firstHalf.push(arr[i]);
-//   }
-
-//   for (let i = arr.length / 2; i < arr.length; i++) {
-//     secondHalf.push(arr[i]);
-//   }
-
-//   return [...secondHalf, ...firstHalf];
+// const removeProductWithId = (arr, id) => {
+//   return arr.filter(product => product.id !== id);  
 // }
 
-
-// console.log(splitHalfAndChange(array22));
-
-
-//? 2-usul
-
-// function splitHalfAndChange(arr) {
-//   let mid = arr.length/2;
-
-//   return [...arr.slice(mid), ...arr.slice(0,mid)];
-// }
-
-// console.log(splitHalfAndChange(array22));
-
-//? 3-usul
-
-// let array22 = [34, 22, 23, 88, 23, 87, 23, 45, 89, 99, 33, 44];
-
-// function splitHalfAndChange(arr) {
-//   let mid = arr.length / 2;
-
-//   for (let i = 0; i < mid; i++) {
-//     let temp = arr[i];
-//     arr[i] = arr[i + mid];
-//     arr[i + mid] = temp;
-//   }
-
-//   return arr;
-// }
-
-// console.log(splitHalfAndChange(array22));
+// console.log(removeProductWithId(products, 5));
 
 
-// TODO Array23. n ta elementdan iborat massiv berilgan. Massivning elementlari teskari tartibda joylashtirilsin. (DIQQAT: Sizdan teskari tartibda chiqarish talab qilinayotgani yo'q. a[0] element a[n-1] bilan almashsin, va hakazo, teskari tartibda joylashtirish talab qilinyapti)
+// TODO 16. Berilgan satrni faqatgina harflardan iborat ekanligiga tekshiring (split, every)
 
-// let array22 = [34, 22, 23, 88, 23, 87, 23, 45, 89, 99, 33, 44]; 
-
-// function reverseArray(arr) {
-//   let left = 0;
-//   let right = arr.length - 1;
-
-//   while (left < right) {
-//     let temp = arr[left];
-//     arr[left] = arr[right];
-//     arr[right] = temp;
-
-//     left++;
-//     right--;
-//   }
-
-//   return arr;
-// }
-
-// console.log(reverseArray(array22));
-
-
-
-// TODO Array24. n ta butun sonlardan iborat a massiv berilgan. Massivning eng kichik va eng katta elementlari orasidagilarini nolga almashtiruvchi programma tuzilsin. Eng kichik va eng katta elementlari o'zgarishsiz qoldirilsin.
-
-// let array24 = [34, 57, 32, 23, 37, 27, 29, 38, 21, 49];
-
-// function replaceBetweenMinMaxWithZero(arr) {
-//   let min = arr[0];
-//   let max = arr[0];
-//   let minIndex = 0;
-//   let maxIndex = 0;
-
-//   // min va max ni topamiz
-//   for (let i = 0; i < arr.length; i++) {
-//     if (arr[i] < min) {
-//       min = arr[i];
-//       minIndex = i;
-//     }
-
-//     if (arr[i] > max) {
-//       max = arr[i];
-//       maxIndex = i;
-//     }
-//   }
-
-//   // min va max indexlarni topamiz
-//   let start = Math.min(minIndex, maxIndex);
-//   let end = Math.max(minIndex, maxIndex);
-
-
-//   for (let i = start + 1; i < end; i++) {
-//     arr[i] = 0;
-//   }
-
-//   return arr;
-// }
-
-// console.log(replaceBetweenMinMaxWithZero(array24));
-
-
-// TODO Array25. n ta elementdan tashkil topgan massiv berilgan. Massiv elementlarini bir qadam chapga siklik siljituvchi programma tuzilsin. a[n-1] element qiymati a[n-2] ga o'tadi, a[n-2] esa a[n-3] ga, ... a[0] esa a [n-1] ga o'tadi.
-
-// let array25 = [4, 8, 9, 11, 14, 17];
-
-// function shiftLleftEls(arr) {
-//   let first = arr[0];
-
-//   for (let i = 0; i < arr.length - 1; i++) {
-//     arr[i] = arr[i + 1];
-//   }
-
-//   arr[arr.length - 1] = first;
-//   return arr;
-// }
-
-// console.log(shiftLleftEls(array25));
-
-
-// TODO Array26. n ta elementdan tashkil topgan massiv va k butun soni berilgan (0<= k < n). Indeksi k ga teng bo'lgan elementni o'chiruvchi va yangi massiv qaytaruvchi deleteElementWithIndex(arr, k) nomli funksiya tuzilsin.
-
-// let array25 = [4, 8, 9, 11, 14, 17];
-// let k = 3;
+// let text = 'JavaScript is awesome I love JS';
 
 //? 1-usul
-// function deleteElementWithIndex(arr,k) {
-//   return [...arr.slice(0, k), ...arr.slice(k+1)];
+
+// function checkToString(str) {
+//   return str.toLowerCase().split('').every(char => (char.charCodeAt() >= 97 && char.charCodeAt() <= 122 || char.charCodeAt() === 32));
 // }
-
-// console.log(deleteElementWithIndex(array25, k));
-
-
-// ? 2-usul
-// function deleteElementWithIndex(arr, k) {
-//   return arr.filter((_, index) => index !== k);
-// }
-
-// console.log(deleteElementWithIndex(array25, k));
-
-
-// TODO Array27. n ta elementdan tashkil topgan massiv va k, m butun sonlari berilgan (0< k < m < n). Indeksi k dan m gacha bo'lgan elementlarni o'chiruvchi programma tuzilsin. Hosil bo'lgan massiv elementlar soni va elementlari chiqarilsin.
-
-// let array25 = [4, 8, 9, 11, 14, 17, 24, 26, 28, 33];
-// let k = 3, m = 5;
-
-// function deleteBetweenKandM(arr, k, m) {
-//   let arrLeft = arr.slice(0, k);
-//   let arrRight = arr.slice(m + 1);
-
-//   let result =  [...arrLeft, ...arrRight];
-//   console.log("Elementlar soni: ", result.length)
-//   console.log("Elementlar ", result);
-//   return result;
-// }
-
-// console.log(deleteBetweenKandM(array25, k, m));
 
 //? 2-usul
 
-// function deleteBetweenKandM(arr, k, m) {
-//   let arr2 = arr.splice(k, m - k + 1);
-//   console.log(arr2)
-//   return arr;
+// function checkToString(str) {
+//   return str
+//     .split('')
+//     .every(char =>
+//       (char >= "a" && char <= 'z') ||
+//       (char >= 'A' && char <= 'Z')
+//     );
+// }
+// console.log(checkToString(text));
+
+// TODO 17. Massiv truthy va falsy elementlardan tuzilgan. O’sha massivdagi truthy va falsy elementlarni alohida massivlarga ajratib object qilib qaytaruvchi getTruthyFalsy funksiya tuzing. (filter)
+
+// let array17 = [1, undefined, 'JavaScript', 12, 0, NaN, '', {}, null, 'Java'];
+
+// function getTruthyFalsy(arr) {
+//   let truthies = arr.filter(el => Boolean(el));
+//   let falsies = arr.filter(el => !Boolean(el));
+
+//   return { truthies: truthies, falsies: falsies };
 // }
 
-// console.log(deleteBetweenKandM(array25, k, m));
+// console.log(getTruthyFalsy(array17));
 
 
-// TODO Array28. n ta elementdan tashkil topgan massiv berilgan. Massiv elementlari orasidan bir xil qo'shnilarning birini o'chiruvchi programma tuzilsin.
+// TODO 18. Satr berilgan. 
+//? Satrdagi so'zlar uzunligidan iborat bo'lgan massiv qaytaring. (split, map)
+//? Input: "Men Abdulaziz Programmerman"
+//? Outpu: [3, 9, 13]
 
-// let array28 = [1, 1, 2, 2, 3, 4, 5, 5, 5, 7, 7, 8];
+// let text = "Men Abdulaziz Programmerman";
 
-// function removeAdjacentDuplicate(arr) {
-//   if (arr.length === 0) return [];
-
-//   let result = [arr[0]];
-
-//   for (let i = 1; i < arr.length; i++) {
-//     if (arr[i] !== arr[i - 1]) {
-//       result.push(arr[i]);
-//     }
-//   }
-
-//   return result;
+// function getLengthOfWords(str) {
+//   return str.split(' ').map(word => word.length);
 // }
 
-// console.log(removeAdjacentDuplicate(array28));
+// console.log(getLengthOfWords(text));
 
+// TODO 19. Satrni bo'sh joy bor yoki yo'qligini tekshiring. (split, some)
+// Input: "Men Abdulaziz Programmerman"
+// Output: true
 
-// TODO  Array29. n ta elementdan tashkil topgan arr nomli massiv berilgan. Massiv elementlari orasidan faqat 1 marta ishtirok etganlaridan iborat yangi massiv qaytaruvchi getElementsOneTime(arr) nomli funksiya tuzing.
-// Input: [1, 5, 6, 1, 5, 7, 2]
-// Output: [6, 7, 2]
+// let text = "Men Abdulaziz Programmerman";
 
-// let arr = [1, 5, 6, 1, 5, 7, 2];
-
-// //? 1-usul 
-// function getElementsOneTime(arr) {
-//   let result = [];
-
-//   for (let num of arr) {
-//     if (arr.indexOf(num) === arr.lastIndexOf(num)) {
-//       result.push(num);
-//     }
-//   }
-//   return result;
+// function checkSpaceAvailability(str) {
+//   return str.split('')
+//   .some(char => char === ' ')
+//     // .some(char => char.charCodeAt() === 32)
 // }
 
-// console.log(getElementsOneTime(arr))
+// console.log(checkSpaceAvailability(text));
+
+// TODO 20. Objectning kalit va qiymatlarining string ko'rinishidagi yig'indisidan iborat massiv qaytaring. (Object.entries, map, join)
+// Input: {a: 2, b: 5, c: 7}
+// Output: ['a2', 'b5', 'c7']
+
+// let obj = {a: 2, b: 5, c: 7};
+
+// let entries = Object.entries(obj);               // [ [ 'a', 2 ], [ 'b', 5 ], [ 'c', 7 ] ]
+
+// let mapped = entries.map(el=>el[0] + el[1]);    //[ 'a2', 'b5', 'c7' ]
+
+// let joined = mapped.join();   //a2,b5,c7
+// console.log(joined)           //a2,b5,c7
 
 
-// TODO Array30. arr nomli massivda k qiymatli bir nech element mavjude. Shu elementlar indekslari massividan iborat qiymat qaytaruvchid searchAllElements(arr) nomli funksiya hosil qiling !
+// TODO 21. Sonning raqamlari yig'indisini hisoblab beradigan digitSum() funksiya yozing. (rekursiv funksiya)
 
-let k = 5;
-let arr = [23, 5, 34, 56, 5, 5, 23, 56, 5, 55, 5];
 
-function searchAllElements(arr, k) {
-  let indexes = [];
-  
-  for(let i = 0; i<arr.length; i++) {
-    if(arr[i] === k) {
-      indexes.push(i);
+// TODO 22. Quyidagi pupils massividagi barcha o'quvchilarni protcentlarining o'rtacha qiymatini toping. (reduce)
+
+
+
+
+// TODO  Pupils massividagi ojectlarga quyidagi propertylarni qo'shib yangi massiv qaytaring. (map)
+
+// 23. grade propertyga protcent 90-100 o'rtasida bo'lsa 5, 80-90 o'rtasida bo'lsa 4, 70-80 o'rtasida bo'lsa 3 bahoni, qolgan holatlarda 2 bahoni o'zlashtiring.(map)
+
+const pupils = [
+  {
+    name: "Elbek",
+    protcent: 95,
+  },
+  {
+    name: "Zafar",
+    protcent: 78,
+  },
+  {
+    name: "Aziz",
+    protcent: 83,
+  },
+  {
+    name: "Jasur",
+    protcent: 88,
+  },
+  {
+    name: "Bobur",
+    protcent: 66,
+  },
+  {
+    name: "Kamron",
+    protcent: 75,
+  },
+];
+
+function addGradeProp(arr) {
+  return arr.map(pupil => {
+    if (pupil.protcent >= 90) {
+      return { ...pupil, grade: 5 }
+    } else if (pupil.protcent >= 80 && pupil.protcent < 90) {
+      return { ...pupil, grade: 4 };
+    } else if (pupil.protcent >= 70 && pupil.protcent < 80) {
+      return { ...pupil, grade: 3 };
+    } else {
+      return { ...pupil, grade: 2 }
     }
-  }
-
-  return indexes;
+  })
 }
 
-console.log(searchAllElements(arr, k));
+const gradeAdded = addGradeProp(pupils);
+// console.log(addGradeProp(pupils));
+
+// TODO 24. isPassed propertyga protcent 70 dan o'tsa true, aks holda false qiymat o'zlashtirilsin. (map)
+
+function addIsPassed(arr) {
+  return arr.map(pupil => {
+    if(pupil.protcent >=70) {
+      return {...pupil, isPassed: true}
+    } else {
+      return {...pupil, isPassed: false}
+    }
+  })
+}
+
+console.log(addIsPassed(gradeAdded));
+
+// TODO 25. Necha kishi imtihondan o'tdi va necha kishi imtihonda o'ta olmadi shuni ham hisoblang. (reduce)
