@@ -201,6 +201,31 @@
 
 // TODO 12. Barcha products narxlari yig'indisi topilsin. (reduce)
 
+// const products = [
+//   { id: 3, name: "Tablet", price: 300, rating: 4.7, discount: 15 },
+//   { id: 4, name: "Monitor", price: 200, rating: 4.0, discount: 20 },
+//   { id: 1, name: "Laptop", price: 1000, rating: 4.5, discount: 10 },
+//   { id: 5, name: "Keyboard", price: 50, rating: 3.8, discount: 0 },
+//   { id: 2, name: "Phone", price: 500, rating: 4.2, discount: 5 }
+// ];
+
+// //? 1-usul for... bilan
+
+// // let sumOfPrices = 0;
+
+// // for(let product of products) {
+// //   sumOfPrices+= product.price;
+// // }
+
+// // console.log(sumOfPrices);
+
+// //? 2-usul
+
+// let sumOfPrices = products.reduce((total, product) => {
+//   return total + product.price
+// }, 0)
+
+// console.log(sumOfPrices)
 
 // TODO 13. Faqatgina products nomlaridangina iborat bo'lgan massiv qaytaring. (map)
 
@@ -249,7 +274,7 @@
 // ];
 
 // const removeProductWithId = (arr, id) => {
-//   return arr.filter(product => product.id !== id);  
+//   return arr.filter(product => product.id !== id);
 // }
 
 // console.log(removeProductWithId(products, 5));
@@ -291,7 +316,7 @@
 // console.log(getTruthyFalsy(array17));
 
 
-// TODO 18. Satr berilgan. 
+// TODO 18. Satr berilgan.
 //? Satrdagi so'zlar uzunligidan iborat bo'lgan massiv qaytaring. (split, map)
 //? Input: "Men Abdulaziz Programmerman"
 //? Outpu: [3, 9, 13]
@@ -344,62 +369,62 @@
 
 // 23. grade propertyga protcent 90-100 o'rtasida bo'lsa 5, 80-90 o'rtasida bo'lsa 4, 70-80 o'rtasida bo'lsa 3 bahoni, qolgan holatlarda 2 bahoni o'zlashtiring.(map)
 
-const pupils = [
-  {
-    name: "Elbek",
-    protcent: 95,
-  },
-  {
-    name: "Zafar",
-    protcent: 78,
-  },
-  {
-    name: "Aziz",
-    protcent: 83,
-  },
-  {
-    name: "Jasur",
-    protcent: 88,
-  },
-  {
-    name: "Bobur",
-    protcent: 66,
-  },
-  {
-    name: "Kamron",
-    protcent: 75,
-  },
-];
+// const pupils = [
+//   {
+//     name: "Elbek",
+//     protcent: 95,
+//   },
+//   {
+//     name: "Zafar",
+//     protcent: 78,
+//   },
+//   {
+//     name: "Aziz",
+//     protcent: 83,
+//   },
+//   {
+//     name: "Jasur",
+//     protcent: 88,
+//   },
+//   {
+//     name: "Bobur",
+//     protcent: 66,
+//   },
+//   {
+//     name: "Kamron",
+//     protcent: 75,
+//   },
+// ];
 
-function addGradeProp(arr) {
-  return arr.map(pupil => {
-    if (pupil.protcent >= 90) {
-      return { ...pupil, grade: 5 }
-    } else if (pupil.protcent >= 80 && pupil.protcent < 90) {
-      return { ...pupil, grade: 4 };
-    } else if (pupil.protcent >= 70 && pupil.protcent < 80) {
-      return { ...pupil, grade: 3 };
-    } else {
-      return { ...pupil, grade: 2 }
-    }
-  })
-}
+// function addGradeProp(arr) {
+//   return arr.map(pupil => {
+//     if (pupil.protcent >= 90) {
+//       return { ...pupil, grade: 5 }
+//     } else if (pupil.protcent >= 80 && pupil.protcent < 90) {
+//       return { ...pupil, grade: 4 };
+//     } else if (pupil.protcent >= 70 && pupil.protcent < 80) {
+//       return { ...pupil, grade: 3 };
+//     } else {
+//       return { ...pupil, grade: 2 }
+//     }
+//   })
+// }
 
-const gradeAdded = addGradeProp(pupils);
+// const gradeAdded = addGradeProp(pupils);
 // console.log(addGradeProp(pupils));
 
 // TODO 24. isPassed propertyga protcent 70 dan o'tsa true, aks holda false qiymat o'zlashtirilsin. (map)
 
-function addIsPassed(arr) {
-  return arr.map(pupil => {
-    if(pupil.protcent >=70) {
-      return {...pupil, isPassed: true}
-    } else {
-      return {...pupil, isPassed: false}
-    }
-  })
-}
+// function addIsPassed(arr) {
+//   return arr.map(pupil => {
+//     if(pupil.protcent >=70) {
+//       return {...pupil, isPassed: true}
+//     } else {
+//       return {...pupil, isPassed: false}
+//     }
+//   })
+// }
 
-console.log(addIsPassed(gradeAdded));
+// console.log(addIsPassed(gradeAdded));
 
 // TODO 25. Necha kishi imtihondan o'tdi va necha kishi imtihonda o'ta olmadi shuni ham hisoblang. (reduce)
