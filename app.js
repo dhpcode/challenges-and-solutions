@@ -70,8 +70,12 @@
 // TODO 4.  Massivdagi musbat sonlar yig’indisini hisoblang. (filter va reduce)
 
 
-// Input: [ 1, -4, 12, 0, -3, 29, -150]
+// let numbers = [1, -4, 12, 0, -3, 29, -150]
 // Output: 42
+
+// const sumOfPositives = numbers.filter(num => num > 0).reduce((acc, curVal) => acc + curVal, 0);
+// console.log(sumOfPositives);
+
 
 
 // TODO 5.  Satrdagi so’zlarning bosh harflarini oling. (split, map, join)
@@ -138,6 +142,18 @@
 
 
 // TODO 8.  N ta elementdan iborat massiv berilgan. Massiv elementlari orasidan bir xil qiymatga ega bo’lganlarini o’chiruvchi dastur tuzilsin. Faqat birinchi uchragani qoldirilsin. (reduce)
+
+// const numbers8 = [1, 1, 2, 3, 3, 4, 5, 12, 6, 7, 8, 10, 11, 12, 6, 13, 8, 10, 11];
+
+// const uniques = numbers8.reduce((acc, curVal) => {
+//   if (!acc.includes(curVal)) {
+//     acc.push(curVal);
+//   }
+
+//   return acc;
+// }, []).sort((a, b) => a - b)
+
+// console.log(uniques);
 
 
 // TODO 9. Products massivini id, name, price, rating va discount bo'yicha sortlash; (sort)
@@ -362,6 +378,36 @@
 
 // TODO 22. Quyidagi pupils massividagi barcha o'quvchilarni protcentlarining o'rtacha qiymatini toping. (reduce)
 
+const pupils = [
+  {
+    name: "Elbek",
+    protcent: 95,
+  },
+  {
+    name: "Zafar",
+    protcent: 78,
+  },
+  {
+    name: "Aziz",
+    protcent: 83,
+  },
+  {
+    name: "Jasur",
+    protcent: 88,
+  },
+  {
+    name: "Bobur",
+    protcent: 66,
+  },
+  {
+    name: "Kamron",
+    protcent: 75,
+  },
+];
+
+// const average = pupils.reduce((acc, curVal) => acc + curVal.protcent, 0) / pupils.length
+// console.log(average);
+
 
 
 
@@ -417,14 +463,92 @@
 
 // function addIsPassed(arr) {
 //   return arr.map(pupil => {
-//     if(pupil.protcent >=70) {
-//       return {...pupil, isPassed: true}
+//     if (pupil.protcent >= 70) {
+//       return { ...pupil, isPassed: true }
 //     } else {
-//       return {...pupil, isPassed: false}
+//       return { ...pupil, isPassed: false }
 //     }
 //   })
 // }
 
 // console.log(addIsPassed(gradeAdded));
 
+
 // TODO 25. Necha kishi imtihondan o'tdi va necha kishi imtihonda o'ta olmadi shuni ham hisoblang. (reduce)
+
+// const pupilsInfo = [
+//   { name: 'Elbek', protcent: 95, grade: 5, isPassed: true },
+//   { name: 'Zafar', protcent: 78, grade: 3, isPassed: true },
+//   { name: 'Aziz', protcent: 83, grade: 4, isPassed: true },
+//   { name: 'Jasur', protcent: 88, grade: 4, isPassed: true },
+//   { name: 'Bobur', protcent: 66, grade: 2, isPassed: false },
+//   { name: 'Kamron', protcent: 75, grade: 3, isPassed: true }
+// ];
+
+
+// const passedNotPassed = pupilsInfo.reduce((acc, pupil) => {
+//   if (pupil.isPassed === true) {
+//     acc.passed++
+//   } else acc.failed++;
+
+//   return acc;
+// }, { passed: 0, failed: 0 })
+
+
+// console.log(passedNotPassed);
+
+
+// TODO 26 Umumiy narxni hisoblang
+// const cart = [
+//   { name: "Phone", price: 500, qty: 2 },
+//   { name: "Laptop", price: 1200, qty: 1 },
+//   { name: "KeyBoard", price: 150, qty: 3 }
+// ];
+// // natija: 2200
+
+// const sumOfAll = cart.reduce((acc, curVal) => {
+
+//   return acc + curVal.price;
+
+// }, 0)
+
+// console.log(sumOfAll)
+
+// TODO 27 1️⃣2️⃣ Category bo‘yicha group qiling
+
+// const products = [
+//   { name: "iPhone", category: "phone" },
+//   { name: "Samsung", category: "phone" },
+//   { name: "HP", category: "laptop" }
+// ];
+
+
+
+// const byCategory = products.reduce((acc, product) => {
+//   if (product.category === 'phone') {
+//     acc.phone.push(product);
+//   } else {
+//     acc.laptop.push(product);
+//   }
+//   return acc;
+// }, {
+//   phone: [],
+//   laptop: []
+// })
+
+// console.log(byCategory)
+
+
+// TODO 28 Eng yuqori ratingli productni toping
+
+const products = [
+  { name: "Phone", rating: 4.5 },
+  { name: "Laptop", rating: 4.9 }
+];
+
+const bestRated = products.reduce((max, curVal) => {
+  return curVal.rating > max.rating ? curVal : max;
+})
+
+
+console.log(bestRated)
